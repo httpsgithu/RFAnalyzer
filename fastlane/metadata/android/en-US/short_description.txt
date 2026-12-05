@@ -1,0 +1,1 @@
+SDR spectrum analyzer for RTL-SDR, HackRF, Airspy, HydraSDR, KiwiSDR and rtl_tcp

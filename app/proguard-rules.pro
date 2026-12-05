@@ -1,17 +1,8 @@
-# Add project specific ProGuard rules here.
-# By default, the flags in this file are appended to flags specified
-# in /opt/android_sdk/android-studio/sdk/tools/proguard/proguard-android.txt
-# You can edit the include path and order by changing the proguardFiles
-# directive in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# R8 rules for the release build (on top of proguard-android-optimize.txt).
 
-# Add any project specific keep options here:
-
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# The IPC contract (rfanalyzer_ipc): its Parcelables cross to the digital extension by class name
+# (the sealed DigitalDemodParams, the Event bundles), its AIDL stubs by interface descriptor. The
+# extension keeps them the same way - every name must stay as it is in both apps, a renamed class
+# fails in the extension with a ClassNotFoundException.
+-keep class com.mantz_it.rfanalyzer_ipc.** { *; }
+-keep interface com.mantz_it.rfanalyzer_ipc.** { *; }

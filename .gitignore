@@ -4,6 +4,7 @@
 # generated files
 bin/
 gen/
+.cxx/
 
 # Local configuration file (sdk path, etc)
 local.properties
@@ -11,8 +12,23 @@ local.properties
 # Android Studio
 .idea
 .gradle
+.kotlin
 build/
+app/release/
+app/play/release/
+app/foss/release/
+
+# mkdocs generated files
+build_site/
+app/src/main/assets/docs
 
 # Vim and ctags
 tags
 *.swp
+
+# simpleperf traces (large, re-recordable)
+perf-results/
+
+# signing keys never belong in the repository
+*.jks
+*.keystore
